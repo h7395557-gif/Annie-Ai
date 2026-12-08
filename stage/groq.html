@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Annie AI</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="groq.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js",
+      "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.5.5/lib/three-vrm-animation.module.min.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="app">
+    <canvas id="scene"></canvas>
+
+    <button class="glass-menu-button" id="annie-menu-button"
+      type="button" aria-label="Open Annie menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+
+    <aside class="glass-menu-panel" id="annie-menu-panel"
+      aria-hidden="true">
+      <div class="menu-panel-header">
+        <div class="menu-panel-title">Annie Settings</div>
+        <button class="menu-close-button" id="annie-menu-close"
+          type="button" aria-label="Close menu">×</button>
+      </div>
+      <div class="menu-panel-content"></div>
+    </aside>
+
+    <header class="topbar">
+      <div class="brand">♡ Annie AI</div>
+      <div class="status" id="status">Loading Annie...</div>
+    </header>
+
+    <section class="chat-panel">
+      <div class="messages" id="messages">
+        <div class="message assistant">
+          Hi! I'm Annie. You can talk to me about anything!
+        </div>
+      </div>
+
+      <form id="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Message Annie..."
+          autocomplete="off"
+          maxlength="4000"
+        >
+        <button id="voice-button" type="button" aria-label="Start voice chat" title="Start voice chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="2.5" width="6" height="12" rx="3"></rect>
+            <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1"></path>
+            <path d="M12 18v3.5M8.5 21.5h7"></path>
+          </svg>
+        </button>
+        <button id="voice-stop-button" type="button" aria-label="Stop voice chat" title="Stop voice chat" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+          </svg>
+        </button>
+        <button id="send-button" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="groq.js"></script>
+</body>
+</html>
