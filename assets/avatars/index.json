@@ -1,0 +1,40 @@
+[
+  {
+    "id": "annie-reference",
+    "name": "Annie",
+    "path": "assets/avatars/annie-reference/model.vrm",
+    "default": true,
+    "hide": {
+      "materials": [
+        "Tops_01_CLOTH"
+      ],
+      "springs": "CoatSkirt"
+    },
+    "_doc_hide": "Reference-look Annie. Uses the original outfit visibility settings."
+  },
+  {
+    "id": "annie-b",
+    "name": "Annie",
+    "path": "assets/avatars/annie-b/model.vrm",
+    "default": false,
+    "hide": {
+      "materials": [
+        "Tops_01_CLOTH"
+      ],
+      "springs": "CoatSkirt"
+    },
+    "_doc_hide": "Annie wears the crop top and pleated skirt without the varsity jacket: the jacket meshes and its hem springs are removed at load. ?outfit=full shows the jacket."
+  },
+  {
+    "id": "annie",
+    "name": "Annie (classic, AvatarSample_A)",
+    "path": "assets/avatars/annie/model.vrm",
+    "default": false
+  },
+  {
+    "id": "vivi",
+    "name": "Vivi",
+    "path": "assets/avatars/vivi/model.vrm",
+    "default": false
+  }
+]
